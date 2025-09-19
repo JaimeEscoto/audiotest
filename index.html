@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Audio Player</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            background: #f5f5f5;
+        }
+        .player-container {
+            background: #fff;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            max-width: 400px;
+            margin: auto;
+        }
+        select, audio {
+            width: 100%;
+            margin-top: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="player-container">
+        <h2>Audio Player</h2>
+        <label for="audioSelect">Choose an audio file:</label>
+        <select id="audioSelect">
+            <option value="audios/sample1.mp3">Sample 1</option>
+            <option value="audios/sample2.mp3">Sample 2</option>
+            <option value="audios/sample3.mp3">Sample 3</option>
+        </select>
+        <audio id="audioPlayer" controls>
+            <source src="audios/sample1.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <script>
+        const audioSelect = document.getElementById('audioSelect');
+        const audioPlayer = document.getElementById('audioPlayer');
+        audioSelect.addEventListener('change', function() {
+            audioPlayer.src = this.value;
+            audioPlayer.play();
+        });
+    </script>
+</body>
+</html>
